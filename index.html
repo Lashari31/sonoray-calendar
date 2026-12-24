@@ -257,7 +257,7 @@ function tileFor(p) {
   } else {
     const e = el('span', 'empty'); e.append(svg(fmtIcon(p.format))); b.append(e);
   }
-  if (p.format) {
+  if (p.format && p.slides && p.slides.length) {
     const f = el('span', 'fmt'); f.append(svg(fmtIcon(p.format)));
     if (/carousel/i.test(p.format) && p.count > 1) f.append(document.createTextNode(String(p.count)));
     b.append(f);
