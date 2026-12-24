@@ -15,7 +15,7 @@
   --royal:#1A3FA9;--royal-2:#15338a;--cyan:#34B9E8;--wave:#8BA4D7;--yellow:#FFC93C;
   --ink:#0f1b3d;--ink-2:#26345e;--muted:#4b5878;--faint:#6d789a;
   --line:#dfe5f3;--line-2:#c9d3ea;--card:#fff;--soft:#f3f6fd;
-  --green:#1d8a5a;--green-bg:#e4f4ec;--red:#d64545;--red-bg:#fbe7e7;--grey:#8a93ab;--grey-bg:#eef0f5;
+  --green:#1d8a5a;--green-bg:#e4f4ec;--red:#d64545;--red-bg:#fbe7e7;--amber:#a35f00;--amber-bg:#fff0d4;--grey:#8a93ab;--grey-bg:#eef0f5;
   --font:"Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
@@ -59,15 +59,31 @@ a{color:inherit}
 .stat span{font-size:13px;font-weight:600;color:var(--ink-2)}
 .stat small{font-size:12.5px;font-weight:500;color:var(--muted);min-height:18px}
 .stat[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
-.s-can{--c:var(--royal)}.s-blocked{--c:var(--red)}.s-done{--c:var(--green)}.s-not{--c:var(--grey)}
+.s-can{--c:var(--royal)}.s-blocked{--c:var(--amber)}.s-done{--c:var(--green)}.s-not{--c:var(--grey)}
 
 .bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 2px}
 .bar h3{margin:0 4px 0 0;font-size:13px;font-weight:700;color:var(--ink-2)}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
-.chip b{font-weight:700;color:var(--red)}
-.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chip b{font-weight:700;color:var(--amber)}
+.chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
 .chip[aria-pressed="true"] b{color:#fff}
 .chip.all[aria-pressed="true"]{background:var(--royal);border-color:var(--royal)}
+
+/* view switch */
+.view{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;margin-right:6px}
+.view button{border:0;background:none;border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.view button[aria-pressed="true"]{background:var(--royal);color:#fff}
+.bar .gap{flex-basis:100%;height:0}
+
+/* priority */
+.prio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.prio .area{margin:0}
+.prio .wide{grid-column:1/-1}
+.prio .wide .tasks{columns:3 320px;column-gap:22px}
+.prio .wide .task{break-inside:avoid}
+.prio .none{grid-column:1/-1}
+.pr1 .anum{background:var(--royal)}.pr2 .anum{background:var(--cyan)}.pr3 .anum{background:var(--wave)}
+.prx .anum{background:var(--grey)}.prd .anum{background:var(--green)}
 
 /* areas */
 .areas{columns:3 360px;column-gap:14px}
@@ -79,14 +95,14 @@ a{color:inherit}
 .acount{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .prog{display:flex;height:7px;border-radius:999px;overflow:hidden;background:var(--soft);margin:10px 0 6px}
 .prog i{display:block;height:100%}
-.p-done{background:var(--green)}.p-can{background:var(--royal)}.p-blocked{background:var(--red)}.p-not{background:var(--line-2)}
+.p-done{background:var(--green)}.p-can{background:var(--royal)}.p-blocked{background:var(--amber)}.p-not{background:var(--line-2)}
 .tasks{list-style:none;margin:0;padding:0}
 .task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 2px;border-top:1px solid var(--line)}
 .task:first-child{border-top:0}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;line-height:1.5}
 .pill svg{width:12px;height:12px}
 .t-can .pill{background:#e7edfb;color:var(--royal)}
-.t-blocked .pill{background:var(--red-bg);color:var(--red)}
+.t-blocked .pill{background:var(--amber-bg);color:var(--amber);white-space:normal;max-width:190px}
 .t-done .pill{background:var(--green-bg);color:var(--green)}
 .t-not .pill{background:var(--grey-bg);color:var(--muted)}
 .ttext{font-size:13.5px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
@@ -96,7 +112,7 @@ a{color:inherit}
 .tag{font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 7px;line-height:1.55;white-space:nowrap}
 .tag.due{background:var(--yellow);color:var(--ink)}
 .tag.who{background:var(--soft);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-2)}
-.t-blocked .tag.who{background:var(--red-bg);color:var(--red);box-shadow:none}
+.tag.area{background:#e9f7fd;color:#0b6a8f;box-shadow:inset 0 0 0 1px #bfe6f6}
 .tag.ok{background:#fff4d1;color:#7a5600;box-shadow:inset 0 0 0 1px #f3d27a}
 .ttime{font-size:12.5px;font-weight:700;color:var(--royal);white-space:nowrap;text-align:right}
 .t-blocked .ttime,.t-not .ttime,.t-done .ttime{color:var(--faint);font-weight:600}
@@ -106,7 +122,7 @@ a{color:inherit}
 .foot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .foot a{position:absolute;right:24px;bottom:16px;font-weight:600;font-size:14px;text-decoration:none}
 
-@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.prio{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.wrap{padding:12px 12px 0}.top{padding:12px}.brand{width:100%}.seg{width:100%}.seg a{flex:1;text-align:center}.upd{margin-left:0;width:100%}.areas{columns:1}.stat b{font-size:26px}}
 </style>
 </head>
@@ -146,14 +162,16 @@ const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const ICON = { can:'<path d="M5 12h14M13 6l6 6-6 6"/>', blocked:'<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>', done:'<path d="M20 6 9 17l-5-5"/>', not:'<path d="M5 12h14"/>' };
 const svg = name => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('fill','none'); s.setAttribute('stroke','currentColor'); s.setAttribute('stroke-width','2.6'); s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round'); s.innerHTML = ICON[name] || ''; return s; };
-const WORD = { can:'Can do', blocked:'Blocked', done:'Done', not:'Not ours' };
+const WORD = { can:'Can do', blocked:'Waiting', done:'Done', not:'Not ours' };
+const VIEW_STORE = 'sr-tasks-view';
+const PRIO = [{ p:1, name:'Priority 1', cls:'pr1', mark:'1' }, { p:2, name:'Priority 2', cls:'pr2', mark:'2' }, { p:3, name:'Priority 3', cls:'pr3', mark:'3' }];
 const ORDER = { can:0, blocked:1, not:2, done:3 };
 const STATS = ['can','blocked','done','not'];
 const MONTHS = { Jan:1, Feb:2, Mar:3, Apr:4, May:5, Jun:6, Jul:7, Aug:8, Sep:9, Oct:10, Nov:11, Dec:12 };
 const dueKey = d => { if (!d) return 9999; const [m, n] = d.split(' '); const mm = MONTHS[m] || 13; return (mm < 6 ? mm + 12 : mm) * 40 + Number(n); };
 const hours = m => m < 60 ? m + ' min' : '~' + (Math.round(m / 30) / 2) + ' h';
 
-let key = null, data = null, filter = null, blocker = null;
+let key = null, data = null, filter = null, blocker = null, view = localStorage.getItem(VIEW_STORE) === 'area' ? 'area' : 'prio';
 
 async function deriveKey(pw) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -181,10 +199,22 @@ function renderStats() {
   }
 }
 
+function renderView(box) {
+  const seg = el('div', 'view');
+  for (const [v, word] of [['prio', 'Priority'], ['area', 'Area']]) {
+    const b = el('button', null, word); b.type = 'button';
+    b.setAttribute('aria-pressed', String(view === v));
+    b.onclick = () => { view = v; localStorage.setItem(VIEW_STORE, v); render(); };
+    seg.append(b);
+  }
+  box.append(seg);
+}
+
 function renderBlockers() {
   const box = $('#blockers'); box.replaceChildren();
+  renderView(box);
   if (!data.totals.blockers.length) return;
-  box.append(el('h3', null, 'Blocked by'));
+  box.append(el('h3', null, 'Waiting on'));
   const all = el('button', 'chip all', 'All'); all.type = 'button';
   all.setAttribute('aria-pressed', String(!blocker && !filter));
   all.onclick = () => { blocker = null; filter = null; render(); };
@@ -198,12 +228,14 @@ function renderBlockers() {
   }
 }
 
-function taskRow(t) {
+function taskRow(t, area) {
   const li = el('li', 'task t-' + t.status);
-  const pill = el('span', 'pill'); pill.append(svg(t.status), document.createTextNode(WORD[t.status]));
+  const waiting = t.status === 'blocked' && t.who;
+  const pill = el('span', 'pill'); pill.append(svg(t.status), document.createTextNode(waiting ? 'Waiting on ' + t.who : WORD[t.status]));
   const meta = el('div', 'tmeta');
   if (t.due) meta.append(el('span', 'tag due', t.due));
-  if (t.who) meta.append(el('span', 'tag ' + (/your ok/i.test(t.who) ? 'ok' : 'who'), t.who));
+  if (area) meta.append(el('span', 'tag area', area));
+  if (t.who && !waiting) meta.append(el('span', 'tag ' + (/your ok/i.test(t.who) ? 'ok' : 'who'), t.who));
   li.append(pill, el('div', 'ttext', t.text), el('div', 'ttime', t.time), meta);
   return li;
 }
@@ -229,7 +261,39 @@ function renderAreas() {
   if (!box.children.length) box.append(el('div', 'none', 'None'));
 }
 
-function render() { renderStats(); renderBlockers(); renderAreas(); }
+const prioOf = t => t.p || 2;
+const byPriority = (x, y) => ORDER[x.status] - ORDER[y.status] || dueKey(x.due) - dueKey(y.due) || (x.minutes ?? 999) - (y.minutes ?? 999);
+
+function prioCard(name, cls, mark, rows, wide) {
+  const card = el('section', 'area ' + cls + (wide ? ' wide' : ''));
+  const head = el('div', 'ahead');
+  const mins = rows.filter(r => r.t.status === 'can').reduce((s, r) => s + (r.t.minutes || 0), 0);
+  head.append(el('span', 'anum', mark), el('h2', null, name), el('span', 'acount', rows.length + (mins ? ' · ' + hours(mins) : '')));
+  const ul = el('ul', 'tasks');
+  rows.forEach(r => ul.append(taskRow(r.t, r.area)));
+  card.append(head);
+  if (rows.length) card.append(ul); else card.append(el('div', 'none', 'None'));
+  return card;
+}
+
+function renderPriority() {
+  const box = $('#areas'); box.replaceChildren(); box.className = 'prio';
+  const rows = data.areas.flatMap(a => a.tasks.filter(shown).map(t => ({ t, area: a.name })));
+  const sorted = list => list.sort((x, y) => byPriority(x.t, y.t));
+  const open = rows.filter(r => r.t.status === 'can' || r.t.status === 'blocked');
+  for (const g of PRIO) {
+    const list = sorted(open.filter(r => prioOf(r.t) === g.p));
+    if ((filter || blocker) && !list.length) continue;
+    box.append(prioCard(g.name, g.cls, g.mark, list, false));
+  }
+  const not = sorted(rows.filter(r => r.t.status === 'not'));
+  if (not.length) box.append(prioCard('Not ours', 'prx', '–', not, true));
+  const done = sorted(rows.filter(r => r.t.status === 'done'));
+  if (done.length) box.append(prioCard('Done', 'prd', '✓', done, true));
+  if (!box.children.length) box.append(el('div', 'none', 'None'));
+}
+
+function render() { renderStats(); renderBlockers(); if (view === 'prio') renderPriority(); else { $('#areas').className = 'areas'; renderAreas(); } }
 
 async function start(pw, quiet) {
   try {
