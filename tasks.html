@@ -106,6 +106,7 @@ a{color:inherit}
 .t-done .pill{background:var(--green-bg);color:var(--green)}
 .t-not .pill{background:var(--grey-bg);color:var(--muted)}
 .ttext{font-size:13.5px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.ttext a{color:inherit;text-decoration:none}.ttext a:hover{text-decoration:underline}
 .t-done .ttext{color:var(--faint)}
 .tmeta{grid-column:2/4;display:flex;flex-wrap:wrap;gap:5px}
 .tmeta:empty{display:none}
@@ -231,12 +232,14 @@ function renderBlockers() {
 function taskRow(t, area) {
   const li = el('li', 'task t-' + t.status);
   const waiting = t.status === 'blocked' && t.who;
-  const pill = el('span', 'pill'); pill.append(svg(t.status), document.createTextNode(waiting ? 'Waiting on ' + t.who : WORD[t.status]));
+  const pill = el('span', 'pill'); pill.append(svg(t.status), document.createTextNode(waiting ? 'Waiting on ' + t.who : t.revision ? 'In revision' : WORD[t.status]));
   const meta = el('div', 'tmeta');
   if (t.due) meta.append(el('span', 'tag due', t.due));
   if (area) meta.append(el('span', 'tag zone', area));
   if (t.who && !waiting) meta.append(el('span', 'tag ' + (/your ok/i.test(t.who) ? 'ok' : 'who'), t.who));
-  li.append(pill, el('div', 'ttext', t.text), el('div', 'ttime', t.time), meta);
+  const title = el('div', 'ttext');
+  if (t.url) { const a = el('a', null, t.text); a.href = t.url; a.target = '_blank'; a.rel = 'noopener'; title.append(a); } else title.textContent = t.text;
+  li.append(pill, title, el('div', 'ttime', t.time), meta);
   return li;
 }
 
