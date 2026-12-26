@@ -115,6 +115,12 @@ a{color:inherit}
 .tag.who{background:var(--soft);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-2)}
 .tag.zone{background:#e9f7fd;color:#0b6a8f;box-shadow:inset 0 0 0 1px #bfe6f6}
 .tag.ok{background:#fff4d1;color:#7a5600;box-shadow:inset 0 0 0 1px #f3d27a}
+.tdet{grid-column:2/4;margin-top:3px}
+.tdet summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--royal);width:max-content;padding:3px 0}
+.tdet h4{margin:8px 0 3px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.tdet ul{margin:0;padding:0 0 0 17px;font-size:12.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.tdet li+li{margin-top:3px}
+.tdet a{color:var(--royal);font-weight:600}
 .ttime{font-size:12.5px;font-weight:700;color:var(--royal);white-space:nowrap;text-align:right}
 .t-blocked .ttime,.t-not .ttime,.t-done .ttime{color:var(--faint);font-weight:600}
 .none{font-size:13px;color:var(--faint);padding:8px 2px 10px}
@@ -229,6 +235,18 @@ function renderBlockers() {
   }
 }
 
+const openRows = new Set();
+function detailBox(t) {
+  const d = t.detail, id = t.url || t.text;
+  const box = el('details', 'tdet'); box.open = openRows.has(id);
+  box.addEventListener('toggle', () => { if (box.open) openRows.add(id); else openRows.delete(id); });
+  box.append(el('summary', null, 'Details'));
+  const list = (name, items) => { if (!items.length) return; const ul = el('ul'); items.forEach(x => { const li = el('li'); li.append(x); ul.append(li); }); box.append(el('h4', null, name), ul); };
+  list('Done', d.done); list('To do', d.left);
+  list('Files', d.links.map(l => { const a = el('a', null, l.name); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; return a; }));
+  return box;
+}
+
 function taskRow(t, area) {
   const li = el('li', 'task t-' + t.status);
   const waiting = t.status === 'blocked' && t.who;
@@ -240,6 +258,7 @@ function taskRow(t, area) {
   const title = el('div', 'ttext');
   if (t.url) { const a = el('a', null, t.text); a.href = t.url; a.target = '_blank'; a.rel = 'noopener'; title.append(a); } else title.textContent = t.text;
   li.append(pill, title, el('div', 'ttime', t.time), meta);
+  if (t.detail) li.append(detailBox(t));
   return li;
 }
 
